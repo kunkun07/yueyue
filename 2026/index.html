@@ -30,6 +30,53 @@
 .story-top-btn{min-height:44px}
 @media(max-width:600px){.story{height:100dvh;height:100svh}.story-footer{gap:4px}.story-footer button{min-width:68px;padding:6px 8px}.story-head{padding-top:max(12px,env(safe-area-inset-top))}.topbar .music-btn{min-height:38px}.event-image img{object-position:center 42%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:0.001s!important;transition-duration:0.001s!important}}
+
+/* Letters replace missing-image placeholders; the final reunion is a self-contained celebration. */
+.memory-card{background:#fdf4e7;display:block!important;border:1px solid #d7b8a2;}
+.memory-paper{position:relative;min-height:100%;padding:27px 22px 19px;background:linear-gradient(145deg,#fdf6ea,#f4e4ce);display:flex;flex-direction:column;justify-content:center;isolation:isolate;text-align:left}
+.memory-paper:before{content:"";position:absolute;inset:10px;border:1px solid #ba8d743d;z-index:-1;pointer-events:none}
+.memory-paper .memory-heart{font:26px Georgia,serif;line-height:1;color:#ae6d68;margin-bottom:10px}
+.memory-paper h3{font:normal 22px/1.4 var(--serif);margin:0 0 11px;color:#713e3b}
+.memory-paper p{font:normal 14px/1.95 var(--serif);margin:0 0 18px;color:#77534b}
+.memory-sign{font:italic 11px Georgia,var(--serif);color:#a66e60;display:flex;justify-content:space-between;align-items:center}
+.memory-sign span{font-size:18px}
+.quiet{background:linear-gradient(135deg,#74414a,#a26a64 62%,#bd8b77)}
+.quiet .tiny{font:34px/1 Georgia,serif;color:#f5d2ba;margin-bottom:12px}
+.quiet p{max-width:560px;font-size:15px;line-height:2}
+.stage-frame.is-letter{background:radial-gradient(ellipse at 48% 50%,#925f5f,#4c2b33 80%)}
+.stage-frame.is-letter:before,.stage-frame.is-letter:after,.stage-frame.is-finale:before,.stage-frame.is-finale:after{display:none}
+.letter-paper{position:relative;width:min(90%,460px);max-height:94%;padding:30px 24px;color:#775046;background:linear-gradient(150deg,#fff4e2,#f4d9bf);box-sizing:border-box;border:1px solid #ffd7b380;border-radius:3px;box-shadow:0 15px 35px #210e1555;text-align:center;overflow:auto}
+.letter-paper:before{content:"";position:absolute;inset:10px;border:1px solid #a96c5545;pointer-events:none}
+.letter-heart{display:block;font:45px/1 Georgia,serif;color:#b76763;margin-bottom:10px}
+.letter-to{font-size:12px;color:#9b6a61;letter-spacing:.17em;margin-bottom:11px}
+.letter-paper h3{font:normal clamp(22px,5vw,35px)/1.45 var(--serif);color:#75403f;margin:0 0 16px}
+.letter-paper p{font:normal clamp(15px,3.8vw,19px)/1.9 var(--serif);margin:0}
+.letter-sign{font-size:12px;color:#a97266;display:block;text-align:right;margin-top:20px}
+.stage-frame.is-finale{isolation:isolate;background:radial-gradient(ellipse at 50% 31%,#ba775456 0%,transparent 60%),radial-gradient(ellipse at 12% 88%,#c56b6e64 0%,transparent 57%),linear-gradient(152deg,#231722,#60303e 52%,#683f3d);border:1px solid #eac19a66;box-shadow:inset 0 0 0 5px #eac19a12}
+.finale-orbit{position:absolute;inset:10%;border:1px solid #ffdbab45;border-radius:46% 54% 50% 50%;transform:rotate(-18deg);z-index:-1;pointer-events:none}
+.finale-orbit:after{content:"";position:absolute;inset:7%;border:1px solid #f7c9ab30;border-radius:50%;transform:rotate(29deg)}
+.finale-sparkles{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.finale-sparkles i{position:absolute;left:var(--x);top:var(--y);font:16px/1 Georgia,serif;color:#ffe6b4;text-shadow:0 0 10px #ffb468;animation:finale-twinkle 2.6s ease-in-out var(--d) infinite}
+.finale-sparkles i:nth-child(4n){font-size:24px;color:#fbc5c3}.finale-sparkles i:nth-child(3n){font-size:12px}
+@keyframes finale-twinkle{0%,100%{opacity:.5;transform:scale(.8) translateY(0)}50%{opacity:1;transform:scale(1.16) translateY(-5px)}}
+.finale-content{width:min(91%,470px);max-height:96%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 2px;position:relative;color:#fff0d6}
+.finale-heart{font:clamp(24px,5dvh,48px)/1 Georgia,serif;color:#f9b8aa;text-shadow:0 0 22px #ea775e99;animation:finale-beat 2.7s ease-in-out infinite}
+@keyframes finale-beat{0%,100%{transform:scale(1)}12%{transform:scale(1.1)}24%{transform:scale(1)}}
+.finale-date{font:normal clamp(38px,8dvh,79px)/1.12 Georgia,serif;color:#ffe4ab;letter-spacing:.035em;margin-top:6px;text-shadow:0 3px 14px #672a2b70}
+.finale-date span{display:block;font:11px/1.4 Georgia,serif;letter-spacing:.44em;color:#f2cbb1}
+.finale-content h3{font:normal clamp(29px,5.8dvh,60px)/1.22 var(--serif);margin:11px 0 8px;color:#fff0d5;text-shadow:0 2px 10px #3d1929aa}
+.finale-content p{font:normal clamp(13px,2.3dvh,17px)/1.85 var(--serif);margin:0 0 14px;color:#ffe3d3}
+.finale-clock{display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:nowrap;color:#ffeaca;padding:10px 16px;border:1px solid #e8b38b75;background:#2f1a285c;border-radius:5px}
+.finale-clock strong{font:normal clamp(21px,4dvh,31px)/1.2 Georgia,serif;font-variant-numeric:tabular-nums}
+.finale-clock small{font-size:10px;color:#f1cab4}
+.finale-caption{font-size:10px;color:#ebbea9;margin-top:6px}
+.finale-next{font-size:13px;color:#fbd6ba;margin-top:16px;letter-spacing:.08em}
+.ending-sparks{font:32px/1 Georgia,serif;color:#f5d299;letter-spacing:.2em;margin:0 0 18px;text-shadow:0 0 20px #d2886f}
+.ending{background:radial-gradient(ellipse at 50% 5%,#a66a59,#60343d 62%,#512c35)}
+@media(max-width:600px){.memory-paper{padding:23px 20px 17px}.memory-paper p{font-size:14px}.quiet p{font-size:14px}.stage-frame.is-letter .letter-paper{padding:24px 19px}.letter-paper h3{margin-bottom:12px}.letter-sign{margin-top:16px}.finale-sparkles i{font-size:13px}.finale-next{font-size:12px;letter-spacing:0}}
+@media(max-height:630px){.finale-content{padding:3px 0}.finale-heart{font-size:23px}.finale-date{font-size:36px;margin-top:2px}.finale-content h3{font-size:27px;margin:6px 0 4px}.finale-content p{font-size:12px;line-height:1.6;margin-bottom:7px}.finale-clock{padding:5px 12px}.finale-next{font-size:11px;margin-top:7px}.letter-paper{padding:18px 16px}.letter-heart{font-size:27px;margin-bottom:4px}.letter-paper h3{margin-bottom:7px}.letter-paper p{font-size:14px;line-height:1.65}.letter-sign{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.finale-heart,.finale-sparkles i{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -41,7 +88,7 @@
 <section id="journey" class="journey"><div class="shell"><div class="journey-label">OUR LITTLE UNIVERSE</div><h2>地图上的每个名字，都是一段故事。</h2><div class="route" aria-label="年度足迹"><span>天津</span><i>·</i><span>北京</span><i>·</i><span>唐山</span><i>·</i><span>内蒙古</span><i>·</i><span>临沂</span><i>·</i><span>徐州</span><i>·</i><span>合肥</span><i>·</i><span>南京</span><i class="arrow">→</i><span class="next-city">泰安 · 待见</span></div></div></section>
 
 <section class="shell timeline" id="timeline" aria-label="年度回忆时间线"></section>
-<section class="ending" id="ending"><div class="shell"><p class="ending-label">THE NEXT CHAPTER · 2026.12.31</p><h2>好久不见，<br>我们泰安见。</h2><p class="ending-copy">今年最后一页，留给即将见面的我们。<br>愿这一年的奔赴，都在下一次见面时变成拥抱。</p><div class="countdown" id="countdown" aria-label="距离12月31日的日期倒计时"><div class="count-unit"><b id="days">--</b><span>天</span></div><div class="count-unit"><b id="hours">--</b><span>小时</span></div><div class="count-unit"><b id="minutes">--</b><span>分钟</span></div></div><p class="ending-copy" id="countdownMessage">距离 12 月 31 日（北京时间）</p><button class="primary" type="button" id="finalStory">再看最后一页 ♡</button></div></section>
+<section class="ending" id="ending"><div class="shell"><div class="ending-sparks" aria-hidden="true">✧　♡　✦</div><p class="ending-label">2026.12.31 · 泰安之约</p><h2>好久不见，<br>我们泰安见。</h2><p class="ending-copy">想把这一年的想念，全都带去泰安。<br>见到你的那一刻，今年就圆满啦。</p><div class="countdown" id="countdown" aria-label="距离12月31日的日期倒计时"><div class="count-unit"><b id="days">--</b><span>天</span></div><div class="count-unit"><b id="hours">--</b><span>小时</span></div><div class="count-unit"><b id="minutes">--</b><span>分钟</span></div></div><p class="ending-copy" id="countdownMessage">距离 12 月 31 日（北京时间）</p><button class="primary" type="button" id="finalStory">打开我们的跨年之约 ♡</button></div></section>
 <section class="letter"><div class="shell"><blockquote>“原来幸福不是一定要去哪儿，<br>而是无论去哪儿，<br>我都希望身边的人是你。”</blockquote><p class="signature">2027，也一起收集更多故事吧。<br>—— 写给悦悦宝</p></div></section>
 </main><footer class="footer">OUR 2026 · MADE OF LITTLE MOMENTS</footer>
 
@@ -57,9 +104,9 @@ const MONTHS=[
  {m:1,en:'JANUARY',title:'故事，从冬天开始',text:'从天津跨年到北京的生日、冰场和雍和宫。原来新年的幸福，从见到你就开始了。',events:[
   {id:'tianjin',name:'天津跨年',sub:'把新一年的第一份祝福留给彼此。',aliases:['天津跨年','天津','跨年'],colors:['#84615a','#d3a77c']},
   {id:'birthday',name:'北京过生日',sub:'平凡的日子，因为你有了特别的意义。',aliases:['北京过生日','北京生日','过生日','生日'],colors:['#a15c65','#e6adb2']},
-  {id:'skating',name:'北京溜冰',sub:'冬日的冰场，也有属于我们的温度。',aliases:['北京溜冰','北京滑冰','溜冰','滑冰','冰场'],colors:['#728b98','#c6d1cb']},
+  {id:'skating',name:'北京溜冰',sub:'冬日的冰场，也有属于我们的温度。',note:'有些快乐没有被镜头留下，却一直记在心里。以后还想牵着你的手，再去很多次冰场。',aliases:['北京溜冰','北京滑冰','溜冰','滑冰','冰场'],colors:['#728b98','#c6d1cb']},
   {id:'yonghe',name:'雍和宫',sub:'把温柔的愿望，藏进一起走过的日子。',colors:['#915646','#d5af80']}]},
- {m:2,en:'FEBRUARY',title:'没见面的二月',text:'这一页没有合照，但想见你的心情，从来没有空白。',quiet:true,quote:'把想见的心情，留给下一次重逢。'},
+ {m:2,en:'FEBRUARY',title:'没见面的二月',text:'虽然二月没能见面，但想念从来没有缺席。',quiet:true,headline:'想把思念，换成一个拥抱。',quote:'二月没能见到你。想把见不到你的那些日子，换成下一次见面时更久一点的拥抱。'},
  {m:3,en:'MARCH',title:'把春天慢慢走过',text:'一起去看博物馆，再慢慢走过北京的春天。只要有你，普通的一天也让人期待。',events:[
   {id:'museum',name:'北京博物馆',sub:'一起看时间留下来的故事。',aliases:['北京博物馆','国家博物馆','首都博物馆','博物馆'],colors:['#867568','#d2c9af']},
   {id:'beijingwalk',name:'北京 · 春日散步',sub:'春风和你，都是那一天值得记住的风景。',colors:['#879983','#c5b89e']}]},
@@ -68,16 +115,16 @@ const MONTHS=[
   {id:'happyvalley',name:'北京欢乐谷',sub:'快乐不需要太多理由。',aliases:['北京欢乐谷','欢乐谷'],colors:['#ab6a61','#e9bf8d']}]},
  {m:5,en:'MAY',title:'最好的五月，在路上',text:'自驾去内蒙古，也留出北京的周末。天安门和长城，都是被我们装进回忆里的风景。',events:[
   {id:'inner',name:'内蒙古自驾',sub:'路很远，但和你一起，远方也变得亲近。',aliases:['内蒙古自驾','内蒙古','内蒙','草原','自驾'],colors:['#5f775c','#d3c796']},
-  {id:'hotel',name:'周末北京酒店',sub:'不赶路的周末，也值得记下来。',aliases:['周末北京酒店','北京酒店','周末酒店','酒店'],colors:['#8e6b59','#d9b9aa']},
+  {id:'hotel',name:'周末北京酒店',sub:'不赶路的周末，也值得记下来。',note:'不一定要去多远的地方。只要和你在一起，连普普通通的周末，我都想再过一遍。',aliases:['周末北京酒店','北京酒店','周末酒店','酒店'],colors:['#8e6b59','#d9b9aa']},
   {id:'tiananmen',name:'天安门 · 故宫',sub:'红墙与晴雨，都是我们一起看过的北京。',aliases:['天安门'],colors:['#925349','#e4b581']},
   {id:'wall',name:'长城',sub:'一步一步，走过的路都有了意义。',aliases:['长城'],colors:['#6b7569','#d4c9a4']}]},
  {m:6,en:'JUNE',title:'把六月过成一场野餐',text:'北京昌平的野餐。和你一起，把一个普通的周末变成值得珍藏的一页。',events:[
-  {id:'changping',name:'北京昌平野餐',sub:'幸福也可以很简单：一起出门，一起度过一个好天气。',aliases:['北京昌平野餐','昌平野餐','北京昌平','昌平','野餐'],colors:['#74896a','#e5cb9f']}]},
+  {id:'changping',name:'北京昌平野餐',sub:'幸福也可以很简单：一起出门，一起度过一个好天气。',note:'想念我们一起度过的好天气。以后还想和你找一片草地，晒晒太阳，慢慢聊天，把小日子过得很甜。',aliases:['北京昌平野餐','昌平野餐','北京昌平','昌平','野餐'],colors:['#74896a','#e5cb9f']}]},
  {m:7,en:'JULY',title:'盛夏，来到临沂',text:'把夏天的热闹，留在临沂和新琅琊。',events:[
   {id:'linyi',name:'临沂 · 新琅琊',sub:'夏天的这一页，庆幸有你一起。',aliases:['临沂新琅琊','新琅琊','临沂'],colors:['#96685f','#d7ad96']}]},
  {m:8,en:'AUGUST',title:'又一起去了新的城市',text:'八月的徐州，给我们的地图添上另一个特别的名字。',events:[
   {id:'xuzhou',name:'徐州',sub:'地方不同，开心的理由还是一样。',aliases:['徐州'],colors:['#8c8e6e','#d5b58f']}]},
- {m:9,en:'SEPTEMBER',title:'想见你的九月',text:'九月没有留下见面的合照。把空着的这一页，留给下一次见面时的快乐。',quiet:true,quote:'没见面的日子，也在认真期待下一次见面。'},
+ {m:9,en:'SEPTEMBER',title:'想见你的九月',text:'九月，我们又在各自的日子里，期待下一次见面。',quiet:true,headline:'攒了一整个秋天的想念。',quote:'想把每天那些小小的快乐和心事都攒起来，等见到你，再慢慢讲给你听。'},
  {m:10,en:'OCTOBER',title:'秋天的故事，在合肥',text:'在十月，和你一起把合肥变成值得纪念的一站。',events:[
   {id:'hefei',name:'合肥',sub:'只要是一起的日子，就想认真收藏。',aliases:['合肥'],colors:['#9a725d','#cfc193']}]},
  {m:11,en:'NOVEMBER',title:'把南京，写进深秋',text:'这一年的最后几章越来越近。南京的回忆，也会留在很久以后。',events:[
@@ -138,9 +185,11 @@ function updateCover(){
 function renderTimeline(){
  const html=MONTHS.filter(m=>!m.pending).map(m=>{
   const header='<div class="chap-head"><div><div class="month-no">'+String(m.m).padStart(2,'0')+'</div><div class="month-sub">'+m.en+'</div></div><div class="chap-copy"><h2>'+esc(m.title)+'</h2><p>'+esc(m.text)+'</p></div></div>';
-  if(m.quiet)return '<section class="chapter" id="month-'+m.m+'">'+header+'<div class="quiet"><div class="tiny">A LITTLE DISTANCE</div><h3>想念，也是一种回忆。</h3><p>'+esc(m.quote)+'</p></div></section>';
+  if(m.quiet)return '<section class="chapter" id="month-'+m.m+'">'+header+'<div class="quiet"><div class="tiny" aria-hidden="true">♡</div><h3>'+esc(m.headline)+'</h3><p>'+esc(m.quote)+'</p></div></section>';
   const cards=m.events.map(e=>{
-   const list=photos(e.id),p=list[0], image=p?'<img loading="lazy" decoding="async" src="'+esc(p.url)+'" alt="'+esc(e.name)+'"><span class="photo-tag">'+list.length+' 张</span>':'<span class="placeholder">♡ 回忆未褪色</span>';
+   const list=photos(e.id),p=list[0];
+   if(!p)return '<button type="button" class="event-card memory-card" data-event="'+e.id+'" aria-label="查看'+esc(e.name)+'的心里话"><div class="memory-paper"><span class="memory-heart" aria-hidden="true">♡</span><h3>'+esc(e.name)+'</h3><p>'+esc(e.note||e.sub)+'</p><span class="memory-sign">想念你的我 <span aria-hidden="true">→</span></span></div></button>';
+   const image=p?'<img loading="lazy" decoding="async" src="'+esc(p.url)+'" alt="'+esc(e.name)+'"><span class="photo-tag">'+list.length+' 张</span>':'';
    return '<button type="button" class="event-card" data-event="'+e.id+'" aria-label="查看'+esc(e.name)+'的回忆"><div class="event-image '+(p?'':'empty')+'" style="--a:'+e.colors[0]+';--b:'+e.colors[1]+'">'+image+'</div><div class="event-copy"><h3>'+esc(e.name)+'</h3><p>'+esc(e.sub)+'</p><div class="event-bottom"><span>'+m.en+' · 2026</span><b aria-hidden="true">→</b></div></div></button>'
   }).join('');
   return '<section class="chapter" id="month-'+m.m+'">'+header+'<div class="events-grid '+(m.events.length===1?'single':'')+'">'+cards+'</div></section>'
@@ -169,19 +218,26 @@ $('musicToggle').addEventListener('click',toggleMusic);$('storyMusic').addEventL
 
 function getScenes(){
  const out=[];
- for(const m of MONTHS){if(m.quiet){out.push({id:'quiet'+m.m,month:m.m,en:m.en,title:m.title,text:m.quote,word:'想见你。',photos:[]});continue}
- if(m.pending){out.push({id:'taian',month:12,en:'DECEMBER',title:'12月31日 · 泰安',text:'今年最后一页，等我们一起写下。',word:'泰安见。',photos:[]});continue}
- for(const e of m.events){const list=photos(e.id);if(list.length)list.forEach((p,i)=>out.push({id:e.id,month:m.m,en:m.en,title:e.name,text:e.sub,word:e.name,photo:p,index:i,count:list.length}));else out.push({id:e.id,month:m.m,en:m.en,title:e.name,text:e.sub,word:e.name,photos:[]})}}
+ for(const m of MONTHS){if(m.quiet){out.push({id:'quiet'+m.m,month:m.m,en:m.en,title:m.title,text:'等下一次重逢，我们再把这些想念讲给彼此听。',word:m.headline,note:m.quote,photos:[]});continue}
+ if(m.pending){out.push({id:'taian',month:12,en:'DECEMBER',title:'奔赴你，也奔赴我们的2027',text:'这一年的最后一次见面，也是新一年的第一份期待。',word:'泰安见！',finale:true,photos:[]});continue}
+ for(const e of m.events){const list=photos(e.id);if(list.length)list.forEach((p,i)=>out.push({id:e.id,month:m.m,en:m.en,title:e.name,text:e.sub,word:e.name,photo:p,index:i,count:list.length}));else out.push({id:e.id,month:m.m,en:m.en,title:e.name,text:e.sub,word:'想和你再过一遍。',note:e.note||e.sub,photos:[]})}}
  return out
 }
-function sceneDuration(){return state.scenes[state.scene]?.photo?3550:4050}
+function sceneDuration(){const scene=state.scenes[state.scene];return scene?.finale?9000:scene?.photo?3550:6500}
 function setTimer(reset=true){clearTimeout(state.timer);if(!state.open||!state.playing||document.hidden)return;const duration=reset?sceneDuration():Math.max(100,state.remaining||sceneDuration());state.remaining=duration;state.deadline=Date.now()+duration;const bar=$('timeBar');bar.style.setProperty('--duration',duration+'ms');bar.classList.remove('timing','paused');void bar.offsetWidth;bar.classList.add('timing');state.timer=setTimeout(()=>advance(1,true),duration)}
 function updatePlay(){const replay=state.scene===state.scenes.length-1&&!state.playing;$('storyPlay').textContent=state.playing?'Ⅱ 暂停':replay?'↻ 重播':'▶ 播放';$('storyPlay').setAttribute('aria-label',state.playing?'暂停放映':replay?'重播放映':'继续放映')}
+function renderFinale(frame){
+ const stars=[[8,12,0],[19,20,.45],[35,8,.7],[62,12,.2],[81,9,.6],[91,26,.9],[8,49,.25],[91,54,.5],[13,82,.8],[85,81,.2],[31,90,.55],[62,92,.9],[5,32,.6],[96,72,.1]];
+ frame.innerHTML='<div class="finale-orbit" aria-hidden="true"></div><div class="finale-sparkles" aria-hidden="true">'+stars.map(([x,y,d],i)=>'<i style="--x:'+x+'%;--y:'+y+'%;--d:'+d+'s">'+(i%4===0?'♡':i%3===0?'·':'✦')+'</i>').join('')+'</div><div class="finale-content"><span class="finale-heart" aria-hidden="true">♥</span><div class="finale-date">12.31 <span>2026</span></div><h3>好久不见，<br>泰安见！</h3><p>跨越一整年的想念，<br>这一次，终于能奔向你啦。</p><div class="finale-clock" aria-label="泰安之约日期倒计时"><strong id="fd">00</strong><small>天</small><strong id="fh">00</strong><small>时</small><strong id="fm">00</strong><small>分</small></div><span class="finale-caption" id="finaleHint">距离约定见面的日子</span><div class="finale-next">2027 · 继续相爱，继续出发 ♡</div></div>';
+ updateCountdown();
+}
 function renderStory(){
  if(!state.scenes.length)return;
  const s=state.scenes[state.scene];$('sceneLabel').textContent=String(s.month).padStart(2,'0')+' · '+s.en+' · 2026';$('stageTitle').textContent=s.title;$('stageText').textContent=s.text;$('storyNumber').textContent=(state.scene+1)+' / '+state.scenes.length;
  const frame=$('stageFrame');frame.classList.toggle('no-photo',!s.photo);
- if(s.photo){showStagePhoto(s,frame);$('stageCount').hidden=false;$('stageCount').textContent=(s.index+1)+' / '+s.count}else{state.renderToken++;const word=document.createElement('div');word.className='stage-word';word.textContent=s.word;frame.replaceChildren(word);$('stageCount').hidden=true}prefetchUpcoming();
+ frame.classList.toggle('is-finale',!!s.finale);frame.classList.toggle('is-letter',!s.photo&&!s.finale);
+ if(s.photo){showStagePhoto(s,frame);$('stageCount').hidden=false;$('stageCount').textContent=(s.index+1)+' / '+s.count}
+ else{state.renderToken++;if(s.finale)renderFinale(frame);else{frame.innerHTML='<div class="letter-paper"><span class="letter-heart" aria-hidden="true">♡</span><div class="letter-to">给悦悦宝</div><h3>'+esc(s.word)+'</h3><p>'+esc(s.note||s.text)+'</p><span class="letter-sign">—— 想念你的我</span></div>'}$('stageCount').hidden=true}prefetchUpcoming();
  const segments=Array.from(new Set(state.scenes.map(x=>x.id)));const active=segments.indexOf(s.id);$('storySegments').innerHTML=segments.map((_,i)=>'<span class="'+(i<active?'done':i===active?'now':'')+'"></span>').join('');
  $('storyPrev').disabled=state.scene===0;$('storyNext').textContent=state.scene===state.scenes.length-1?'↻ 从头':'下一幕 ›';updatePlay();if(state.playing)setTimer(true);else{$('timeBar').classList.remove('timing','paused');state.remaining=sceneDuration()}
 }
@@ -197,7 +253,7 @@ let sx=0,sy=0;$('storyStage').addEventListener('touchstart',e=>{const t=e.touche
 document.addEventListener('keydown',e=>{if(!state.open)return;if(e.key==='Escape')closeStory();else if(e.key==='ArrowRight')advance(1);else if(e.key==='ArrowLeft')advance(-1);else if(e.code==='Space'&&e.target===document.body){e.preventDefault();toggleStoryPlay()}});
 document.addEventListener('visibilitychange',()=>{if(!state.open||!state.playing)return;if(document.hidden){state.remaining=Math.max(100,state.deadline-Date.now());clearTimeout(state.timer);$('timeBar').classList.add('paused')}else setTimer(false)});
 $('startStory').addEventListener('click',()=>startStory());$('finalStory').addEventListener('click',()=>startStory('taian'));$('closeStory').addEventListener('click',closeStory);$('storyPrev').addEventListener('click',()=>advance(-1));$('storyNext').addEventListener('click',()=>advance(1));$('storyPlay').addEventListener('click',toggleStoryPlay);$('timeline').addEventListener('click',e=>{const card=e.target.closest('[data-event]');if(card)startStory(card.dataset.event)});
-function updateCountdown(){const date=Date.now(),target=Date.parse('2026-12-31T00:00:00+08:00'),end=Date.parse('2027-01-01T00:00:00+08:00');const remaining=Math.max(0,target-date);$('days').textContent=String(Math.floor(remaining/86400000)).padStart(2,'0');$('hours').textContent=String(Math.floor(remaining/3600000)%24).padStart(2,'0');$('minutes').textContent=String(Math.floor(remaining/60000)%60).padStart(2,'0');$('countdownMessage').textContent=date<target?'距离 12 月 31 日（北京时间）':date<end?'今天是我们约定在泰安见面的日子。':'12 月 31 日的泰安之约，等照片来写下最后一页。'}
+function updateCountdown(){const date=Date.now(),target=Date.parse('2026-12-31T00:00:00+08:00'),end=Date.parse('2027-01-01T00:00:00+08:00');const remaining=Math.max(0,target-date);const stamp=(n)=>String(n).padStart(2,'0');if($('fd')){$('fd').textContent=stamp(Math.floor(remaining/86400000));$('fh').textContent=stamp(Math.floor(remaining/3600000)%24);$('fm').textContent=stamp(Math.floor(remaining/60000)%60);$('finaleHint').textContent=date<target?'距离 12 月 31 日（北京时间）':date<end?'今天就是我们的泰安之约！':'泰安之约 · 继续期待下一次见面';}$('days').textContent=String(Math.floor(remaining/86400000)).padStart(2,'0');$('hours').textContent=String(Math.floor(remaining/3600000)%24).padStart(2,'0');$('minutes').textContent=String(Math.floor(remaining/60000)%60).padStart(2,'0');$('countdownMessage').textContent=date<target?'距离 12 月 31 日（北京时间）':date<end?'今天是我们约定在泰安见面的日子。':'12 月 31 日的泰安之约，等照片来写下最后一页。'}
 renderTimeline();updateMusicLabel();updateCountdown();setInterval(updateCountdown,30000);
 })();
 </script>
