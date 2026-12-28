@@ -1,426 +1,176 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Yueyue's Surprise</title>
-    <style>
-        /* --- 全局样式 --- */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
-            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
-            overflow-x: hidden;
-            color: #333;
-        }
-
-        /* 背景装饰 */
-        .bg-cloud {
-            position: fixed;
-            top: 10%;
-            left: 5%;
-            font-size: 100px;
-            opacity: 0.8;
-            z-index: -1;
-            animation: float 6s ease-in-out infinite;
-        }
-        .bg-cloud:nth-child(2) {
-            top: 20%;
-            right: 5%;
-            font-size: 80px;
-            animation-delay: 1s;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-        }
-
-        /* 主容器 */
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 20px;
-            text-align: center;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            position: relative; /* 为 Canvas 定位提供参照 */
-            z-index: 10; /* 确保内容在 Canvas 之上 */
-        }
-
-        /* 标题 */
-        h1 {
-            font-size: 2rem;
-            color: #ff4d6d;
-            margin-bottom: 20px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
-        }
-
-        /* 爱心按钮 */
-        .heart-btn {
-            font-size: 4rem;
-            cursor: pointer;
-            transition: transform 0.3s;
-            animation: beat 1s infinite;
-            margin: 20px 0;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .heart-btn:active {
-            transform: scale(0.9);
-        }
-        @keyframes beat {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-        }
-
-        /* 幻灯片区域 */
-        .slider-container {
-            width: 100%;
-            height: 400px;
-            position: relative;
-            overflow: hidden; /* 关键：隐藏跑出去的爱心 */
-            border-radius: 15px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-            margin-bottom: 20px;
-            background-color: #fff;
-        }
-
-        .slide {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0;
-            transition: opacity 1s ease-in-out;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .slide.active {
-            opacity: 1;
-        }
-
-        /* 图片样式 */
-        .slide img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        /* 文字信件区域 */
-        .letter-box {
-            width: 100%;
-            background: rgba(255, 255, 255, 0.95);
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            margin-bottom: 20px;
-            text-align: left;
-            position: relative;
-            min-height: 120px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .letter-title {
-            font-size: 1.2rem;
-            color: #ff4d6d;
-            margin-bottom: 10px;
-            font-weight: bold;
-            border-bottom: 2px dashed #ff4d6d;
-            padding-bottom: 5px;
-        }
-
-        .letter-content {
-            font-size: 1rem;
-            line-height: 1.6;
-            color: #555;
-            white-space: pre-wrap;
-            min-height: 60px;
-        }
-
-        /* 互动按钮 */
-        .hug-btn {
-            background: linear-gradient(45deg, #ff4d6d, #ff8fa3);
-            color: white;
-            border: none;
-            padding: 12px 30px;
-            font-size: 1.1rem;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
-            transition: transform 0.2s, box-shadow 0.2s;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .hug-btn:active {
-            transform: scale(0.95);
-            box-shadow: 0 2px 5px rgba(255, 77, 109, 0.4);
-        }
-
-        .hint {
-            margin-top: 15px;
-            font-size: 0.8rem;
-            color: #999;
-        }
-
-        @media (max-width: 480px) {
-            .slider-container { height: 350px; }
-            h1 { font-size: 1.5rem; }
-            .letter-content { font-size: 0.9rem; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fdfbfb">
+<title>Yueyue's Surprise</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:'Segoe UI','Microsoft YaHei',sans-serif;color:#333}body{background:linear-gradient(135deg,#fdfbfb,#ebedee);overflow-x:hidden}button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid #ff8fa3;outline-offset:4px}.container{position:relative;max-width:600px;margin:auto;padding:24px 20px;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;z-index:1}.bg-cloud{position:fixed;top:12%;left:5%;font-size:clamp(56px,8vw,100px);opacity:.55;pointer-events:none;animation:float 6s ease-in-out infinite}.bg-cloud:nth-child(2){top:22%;left:auto;right:5%;font-size:clamp(48px,6vw,80px);animation-delay:1s}@keyframes float{50%{transform:translateY(-18px)}}h1{font-size:clamp(1.5rem,5vw,2rem);color:#ff4d6d;margin:0 0 20px;text-shadow:2px 2px 4px #0001}.start{border:0;background:none;color:#ff4d6d;margin:0 0 16px;padding:6px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.8rem}.start[hidden]{display:none}.heart{font-size:4rem;line-height:1.15;animation:beat 1.2s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.1)}}.slider-container{position:relative;width:100%;height:min(400px,56vh);min-height:220px;border-radius:15px;overflow:hidden;background:#fff4f6;box-shadow:0 10px 20px #0001;touch-action:pan-y}.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .38s ease;pointer-events:none;user-select:none;-webkit-user-drag:none}.photo.current{opacity:1;z-index:1}.photo.first{opacity:1}.photo.fading{opacity:1;z-index:0}.photo.incoming{opacity:0;z-index:2}.photo.incoming.show{opacity:1}.slider-nav{position:absolute;z-index:4;inset:0;display:flex;justify-content:space-between;align-items:center;pointer-events:none;padding:8px}.arrow{pointer-events:auto;border:0;border-radius:50%;height:38px;width:38px;background:#fffdfdca;color:#ff4d6d;font-size:25px;line-height:1;box-shadow:0 2px 8px #0001}.photo-count{position:absolute;z-index:4;bottom:9px;right:12px;border-radius:12px;padding:4px 9px;font-size:.72rem;background:#0007;color:#fff;pointer-events:none}.loading-note{position:absolute;z-index:4;bottom:9px;left:10px;right:60px;color:#fff;background:#0008;padding:5px 8px;border-radius:8px;font-size:.75rem;text-align:left;pointer-events:none}.loading-note[hidden]{display:none}.controls{display:flex;gap:10px;align-items:center;justify-content:center;margin:12px 0 18px}.control{min-height:40px;padding:7px 12px;border:1px solid #ffd3dd;background:#fff9;color:#e74867;border-radius:18px;font-size:.85rem;white-space:nowrap}.letter-box{width:100%;background:#fff;padding:18px 20px;border-radius:10px;box-shadow:0 4px 15px #0001;text-align:left;margin-bottom:18px;min-height:132px}.letter-title{font-size:1.2rem;font-weight:bold;color:#ff4d6d;border-bottom:2px dashed #ff4d6d;padding-bottom:6px;margin-bottom:10px}.letter-content{font-size:1rem;line-height:1.6;color:#555;white-space:pre-wrap;min-height:62px}.hug-btn{border:0;border-radius:50px;padding:12px 30px;color:white;background:linear-gradient(45deg,#ff4d6d,#ff8fa3);box-shadow:0 5px 15px #ff4d6d66;font-size:1.1rem;min-height:48px;transition:transform .17s}.hug-btn:active{transform:scale(.95)}.hint{font-size:.8rem;color:#888;margin:14px 0 0}.heart-rain{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:5}.rain-heart{position:absolute;top:-36px;animation:fall var(--duration) linear var(--delay) forwards;will-change:transform;font-size:var(--size);opacity:.88}@keyframes fall{to{transform:translate3d(var(--drift),calc(var(--fall-height, 420px) + 46px),0) rotate(30deg);opacity:.1}}@media(max-width:480px){.container{padding:16px max(14px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));justify-content:flex-start}.slider-container{height:min(48vh,420px);height:min(48svh,420px);min-height:220px}.heart{font-size:3rem}h1{margin:7px 0 15px}.start{margin-bottom:12px}.letter-box{padding:14px 16px;min-height:125px}.letter-content{font-size:.92rem}.hug-btn{font-size:1rem}.bg-cloud{opacity:.3}.controls{margin:10px 0 14px}}@media(prefers-reduced-motion:reduce){.heart,.bg-cloud{animation:none}.photo{transition:none}.rain-heart{animation-duration:.7s!important}}
+</style>
 </head>
 <body>
+<div class="bg-cloud" aria-hidden="true">☁️</div><div class="bg-cloud" aria-hidden="true">☁️</div>
+<main class="container">
+<h1>Yueyue's Surprise</h1>
+<button class="start" id="startHeart" type="button"><span class="heart" aria-hidden="true">❤️</span><span>点击爱心开始</span></button>
+<div class="slider-container" id="slider" aria-label="我们的照片">
+  <img class="photo current" id="photoA" src="1.jpg" alt="Photo 1" decoding="async" fetchpriority="high" draggable="false">
+  <img class="photo" id="photoB" alt="" decoding="async" draggable="false" aria-hidden="true">
+  <div class="slider-nav"><button class="arrow" id="prevPhoto" aria-label="上一张" type="button">‹</button><button class="arrow" id="nextPhoto" aria-label="下一张" type="button">›</button></div>
+  <div class="photo-count" id="photoCount">1 / 10</div><div class="loading-note" id="loadingNote" role="status" hidden></div>
+</div>
+<div class="controls"><button class="control" id="playBtn" type="button" aria-label="播放轮播">▶ 开始播放</button><button class="control" id="musicBtn" type="button" aria-label="开启音乐" aria-pressed="false">♫ 开启音乐</button></div>
+<div class="letter-box"><div class="letter-title">写给悦悦宝</div><div class="letter-content" id="letterText">亲爱的悦悦宝，
 
-    <div class="bg-cloud">☁️</div>
-    <div class="bg-cloud">☁️</div>
-
-    <div class="container">
-        <h1>Yueyue's Surprise</h1>
-        <div class="heart-btn" id="startHeart">❤️</div>
-
-        <div class="slider-container" id="slider">
-            <!-- 图片将由 JS 动态生成 -->
-        </div>
-
-        <div class="letter-box">
-            <div class="letter-title">写给悦悦宝</div>
-            <div class="letter-content" id="letterText"></div>
-        </div>
-
-        <button class="hug-btn" id="hugBtn">给我一个抱抱 (Hug) 🤗</button>
-        <div class="hint">点击爱心开始，点击抱抱接收爱意</div>
-    </div>
-
-    <audio id="bgm" loop>
-        <source src="bgm.mp3" type="audio/mpeg">
-    </audio>
-
-    <script>
-        // --- 配置区域 ---
-        const config = {
-            images: [
-                '1.jpg', '2.jpg', '3.jpg', '4.jpg', 
-                '5.jpg', '6.jpg', '7.jpg', '8.jpg', 
-                '9.jpg', '10.jpg'
-            ],
-            slidesToShow: 1, 
-            interval: 5000,
-            messages: [
-                "亲爱的悦悦宝，\n\n遇见你，是我这辈子最幸运的事。",
-                "看着你的照片，\n我就忍不住想一直一直喜欢你。",
-                "愿我的爱，\n能像这漫天星光一样包围着你。",
-                "悦悦，\n未来的每一天，我都想陪在你身边。",
-                "今天也是\n超级超级爱你的一天！\n\n永远爱你的，\n你的专属摄影师"
-            ]
-        };
-
-        let currentSlideIndex = 0;
-        let slideInterval = null;
-        let isPlaying = false;
-        let isTyping = false;
-        let bgmElement = document.getElementById('bgm');
-        let canvas = null;
-        let animationId = null;
-
-        // 初始化幻灯片结构
-        function initSlider() {
-            const sliderContainer = document.getElementById('slider');
-            sliderContainer.innerHTML = '';
-            config.images.forEach((imgSrc, index) => {
-                const slide = document.createElement('div');
-                slide.className = `slide ${index === 0 ? 'active' : ''}`;
-                
-                const img = document.createElement('img');
-                img.src = imgSrc;
-                img.alt = `Photo ${index + 1}`;
-                img.onerror = function() {
-                    this.src = 'https://via.placeholder.com/600x400/ffcccc/ff4d6d?text=Missing+Image';
-                };
-                
-                slide.appendChild(img);
-                sliderContainer.appendChild(slide);
-            });
-        }
-
-        // 图片预加载
-        function preloadImages() {
-            let loadedCount = 0;
-            config.images.forEach((imgSrc, index) => {
-                const img = new Image();
-                img.src = imgSrc;
-                img.onload = () => {
-                    loadedCount++;
-                    if (loadedCount === config.images.length) {
-                        startSlideshow();
-                    }
-                };
-                img.onerror = () => {
-                    loadedCount++;
-                    if (loadedCount === config.images.length) {
-                        startSlideshow();
-                    }
-                };
-            });
-        }
-
-        // 幻灯片逻辑 (单张循环)
-        function startSlideshow() {
-            isPlaying = true;
-            
-            slideInterval = setInterval(() => {
-                if (!isPlaying) return;
-
-                const currentSlides = document.querySelectorAll('.slide');
-                currentSlides.forEach(slide => {
-                    slide.classList.remove('active');
-                });
-
-                currentSlideIndex = (currentSlideIndex + 1) % config.images.length;
-                
-                const newSlides = document.querySelectorAll('.slide');
-                if (newSlides[currentSlideIndex]) {
-                    newSlides[currentSlideIndex].classList.add('active');
-                }
-
-                updateLetter();
-
-            }, config.interval);
-        }
-
-        function updateLetter() {
-            const msgIndex = currentSlideIndex % config.messages.length;
-            const text = config.messages[msgIndex];
-            
-            if (isTyping) return;
-            
-            document.getElementById('letterText').innerText = "";
-            typeWriter(text, 0);
-        }
-
-        function typeWriter(text, i) {
-            isTyping = true;
-            if (i < text.length) {
-                document.getElementById('letterText').innerHTML += text.charAt(i);
-                setTimeout(() => typeWriter(text, i + 1), 50);
-            } else {
-                isTyping = false;
-            }
-        }
-
-        // 音乐播放
-        function playMusic() {
-            if (!bgmElement) return;
-            const playPromise = bgmElement.play();
-            if (playPromise !== undefined) {
-                playPromise.catch(error => {
-                    console.warn("音乐播放被阻止或文件未找到");
-                });
-            }
-        }
-
-        // 事件监听
-        const startHeart = document.getElementById('startHeart');
-        const hugBtn = document.getElementById('hugBtn');
-
-        startHeart.addEventListener('click', () => {
-            startHeart.style.display = 'none';
-            playMusic();
-            preloadImages();
-        });
-
-        hugBtn.addEventListener('click', () => {
-            hugBtn.innerText = "啾咪! (Kiss) 💋";
-            setTimeout(() => hugBtn.innerText = "给我一个抱抱 (Hug) 🤗", 2000);
-            playMusic();
-            createHeartRain();
-        });
-
-        // 爱心雨效果 (修复版：限制在容器内)
-        function createHeartRain() {
-            // 获取幻灯片容器作为画布背景
-            const container = document.querySelector('.slider-container');
-            
-            // 如果画布已存在，先移除
-            if (canvas) {
-                canvas.remove();
-            }
-
-            canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
-            
-            // 设置画布大小与容器一致
-            const rect = container.getBoundingClientRect();
-            canvas.width = rect.width;
-            canvas.height = rect.height;
-
-            // 将画布定位到容器左上角
-            canvas.style.position = 'absolute';
-            canvas.style.top = '0';
-            canvas.style.left = '0';
-            canvas.style.zIndex = '10'; // 确保在图片之上
-            container.appendChild(canvas);
-
-            const hearts = [];
-            const heartCount = 30; // 减少数量，避免太乱
-
-            for (let i = 0; i < heartCount; i++) {
-                hearts.push({
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * canvas.height - canvas.height, // 从上方开始
-                    size: Math.random() * 15 + 10,
-                    speed: Math.random() * 3 + 2,
-                    color: `hsl(${Math.random() * 60 + 330}, 100%, 60%)`
-                });
-            }
-
-            function draw() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                hearts.forEach(heart => {
-                    ctx.fillStyle = heart.color;
-                    ctx.font = `${heart.size}px Arial`;
-                    ctx.fillText('❤️', heart.x, heart.y);
-                    
-                    heart.y += heart.speed;
-                    
-                    // 如果爱心跑到容器底部，重置到顶部
-                    if (heart.y > canvas.height) {
-                        heart.y = -20;
-                        heart.x = Math.random() * canvas.width;
-                    }
-                });
-                animationId = requestAnimationFrame(draw);
-            }
-
-            draw();
-
-            // 动画持续 3 秒后停止
-            setTimeout(() => {
-                if (animationId) {
-                    cancelAnimationFrame(animationId);
-                }
-                canvas.remove();
-                canvas = null;
-            }, 3000);
-        }
-
-        // 初始化
-        initSlider();
-
-    </script>
+遇见你，是我这辈子最幸运的事。</div></div>
+<button class="hug-btn" id="hugBtn" type="button">给我一个抱抱 (Hug) 🤗</button>
+<p class="hint" id="hint">点击爱心开始，左右滑动切换照片</p>
+<audio id="bgm" src="bgm.mp3" loop preload="none"></audio>
+</main>
+<script>
+(() => {
+  'use strict';
+  const images = ['1.jpg','2.jpg','3.jpg','4.jpg','5.jpg','6.jpg','7.jpg','8.jpg','9.jpg','10.jpg'];
+  const messages = [
+    '亲爱的悦悦宝，\n\n遇见你，是我这辈子最幸运的事。',
+    '看着你的照片，\n我就忍不住想一直一直喜欢你。',
+    '愿我的爱，\n能像这漫天星光一样包围着你。',
+    '悦悦，\n未来的每一天，我都想陪在你身边。',
+    '今天也是\n超级超级爱你的一天！\n\n永远爱你的，\n你的专属摄影师'
+  ];
+  const $ = id => document.getElementById(id);
+  const slider = $('slider'), startHeart = $('startHeart'), playBtn = $('playBtn'), musicBtn = $('musicBtn'), bgm = $('bgm'), letter = $('letterText'), note = $('loadingNote');
+  let front = $('photoA'), back = $('photoB'), index = 0, running = false, started = false;
+  let pending = null, timer = 0, fadeTimer = 0, requestId = 0, busy = false, typing = 0, rainTimer = 0, hugTimer = 0, rain = null;
+  const INTERVAL = 5000, LOAD_TIMEOUT = 8500, FADE = 400;
+  const mod = i => (i + images.length) % images.length;
+  const clearTimer = () => { clearTimeout(timer); timer = 0; };
+  const status = text => { note.textContent = text || ''; note.hidden = !text; };
+  function displayLetter(i, animated = true) {
+    clearTimeout(typing);
+    const text = messages[i % messages.length];
+    if (!animated || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { letter.textContent = text; return; }
+    let n = 0; letter.textContent = '';
+    const step = () => { n = Math.min(text.length, n + 1); letter.textContent = text.slice(0,n); if(n < text.length) typing = setTimeout(step, 38); };
+    step();
+  }
+  function loadNext(i) {
+    i = mod(i);
+    if (pending && pending.index === i && pending.slot === back) return pending.promise;
+    if (pending) pending.cancel();
+    const slot = back;
+    let done = false, timeout = 0, resolve;
+    const promise = new Promise(r => { resolve = r; });
+    const finish = ok => {
+      if (done) return;
+      done = true; clearTimeout(timeout);
+      slot.removeEventListener('load', onLoad); slot.removeEventListener('error', onError);
+      if (!ok && pending && pending.promise === promise) pending = null;
+      resolve(ok);
+    };
+    const onLoad = () => finish(slot.naturalWidth > 0);
+    const onError = () => finish(false);
+    pending = { index:i, slot, promise, cancel:() => finish(false) };
+    slot.className = 'photo'; slot.alt = ''; slot.setAttribute('aria-hidden','true');
+    // Register handlers before setting src, including cached-image paths.
+    slot.addEventListener('load', onLoad); slot.addEventListener('error', onError);
+    timeout = setTimeout(() => finish(false), LOAD_TIMEOUT);
+    slot.src = images[i];
+    if (slot.complete && slot.naturalWidth > 0) finish(true);
+    return promise;
+  }
+  function prepareNext() { if (!busy && !fadeTimer && !document.hidden) loadNext(mod(index+1)); }
+  function schedule() {
+    clearTimer();
+    if (running && !busy && !document.hidden) timer = setTimeout(() => go(index+1, 1), INTERVAL);
+  }
+  function finishFade() {
+    clearTimeout(fadeTimer); fadeTimer = 0;
+    front.className = 'photo current'; back.className = 'photo';
+    back.alt = ''; back.setAttribute('aria-hidden','true');
+    // Keep only the displayed photo and one preloaded photo.
+    prepareNext();
+  }
+  function swapTo(next) {
+    const old = front, incoming = back; pending = null;
+    front = incoming; back = old; index = next;
+    old.className = 'photo fading'; old.alt = ''; old.setAttribute('aria-hidden','true');
+    incoming.className = 'photo incoming'; incoming.alt = `Photo ${index+1}`; incoming.removeAttribute('aria-hidden');
+    // The old photo remains visible until the newly loaded one fades in.
+    void incoming.offsetWidth; incoming.classList.add('show');
+    $('photoCount').textContent = `${index+1} / ${images.length}`;
+    displayLetter(index); status('');
+    fadeTimer = setTimeout(finishFade, FADE);
+  }
+  async function go(target, direction = 1) {
+    if (fadeTimer) finishFade();
+    clearTimer();
+    const id = ++requestId;
+    busy = true;
+    let candidate = mod(target); let showLoading = setTimeout(() => { if (id === requestId && busy) status('照片加载中…'); }, 900);
+    try {
+      for(let attempt = 0; attempt < images.length-1; attempt++, candidate = mod(candidate+direction)) {
+        if (candidate === index) continue;
+        const ready = await loadNext(candidate);
+        if (id !== requestId) return;
+        if (ready) { swapTo(candidate); return; }
+      }
+      if (id === requestId) status('网络较慢，保留当前照片，稍后继续尝试');
+    } finally {
+      clearTimeout(showLoading);
+      if (id === requestId) { busy = false; schedule(); }
+    }
+  }
+  function updatePlay() {
+    playBtn.textContent = running ? 'Ⅱ 暂停轮播' : (started ? '▶ 继续播放' : '▶ 开始播放');
+    playBtn.setAttribute('aria-label', running ? '暂停轮播' : '播放轮播');
+  }
+  function updateMusic() {
+    const playing = !bgm.paused;
+    musicBtn.textContent = playing ? '♫ 暂停音乐' : '♫ 开启音乐';
+    musicBtn.setAttribute('aria-label', playing ? '暂停音乐' : '开启音乐');
+    musicBtn.setAttribute('aria-pressed', String(playing));
+  }
+  function playMusic() {
+    try { const p = bgm.play(); if (p && typeof p.catch === 'function') p.catch(updateMusic); } catch (_) { updateMusic(); }
+  }
+  function begin(withMusic = true) {
+    started = true; running = true; startHeart.hidden = true;
+    $('hint').textContent = '左右滑动切换照片，点击抱抱接收爱意';
+    displayLetter(index); updatePlay();
+    // Playback starts now, not after every image loads. Audio failures cannot block it.
+    prepareNext(); schedule();
+    if (withMusic) playMusic();
+  }
+  function pause() { running = false; clearTimer(); ++requestId; busy = false; if (pending) { pending.cancel(); pending = null; } status(''); updatePlay(); }
+  startHeart.addEventListener('click', () => begin(true));
+  playBtn.addEventListener('click', () => { if (running) pause(); else if (!started) begin(true); else { running = true; updatePlay(); prepareNext(); schedule(); } });
+  musicBtn.addEventListener('click', () => { if (bgm.paused) playMusic(); else bgm.pause(); });
+  ['play','pause','ended','error'].forEach(event => bgm.addEventListener(event, updateMusic));
+  function manual(direction) { if (!started) { started = true; startHeart.hidden = true; updatePlay(); } go(index+direction, direction); }
+  $('prevPhoto').addEventListener('click', () => manual(-1));
+  $('nextPhoto').addEventListener('click', () => manual(1));
+  let touchX = 0, touchY = 0;
+  slider.addEventListener('touchstart', e => { if (e.touches.length === 1) { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; } }, {passive:true});
+  slider.addEventListener('touchend', e => { const t = e.changedTouches[0]; if (!t) return; const dx = t.clientX-touchX, dy = t.clientY-touchY; if(Math.abs(dx)>42 && Math.abs(dx)>Math.abs(dy)*1.3) manual(dx<0?1:-1); }, {passive:true});
+  document.addEventListener('visibilitychange', () => { if(document.hidden) { clearTimer(); } else if(running) { prepareNext(); schedule(); } });
+  function heartRain() {
+    clearTimeout(rainTimer); if (rain) rain.remove();
+    rain = document.createElement('div'); rain.className='heart-rain'; rain.setAttribute('aria-hidden','true');
+    rain.style.setProperty('--fall-height', slider.clientHeight+'px');
+    const fragment = document.createDocumentFragment();
+    for (let i=0;i<18;i++) { const h=document.createElement('span'); h.className='rain-heart'; h.textContent='❤️'; h.style.left=(Math.random()*94)+'%'; h.style.setProperty('--size',(12+Math.random()*14)+'px'); h.style.setProperty('--duration',(1.7+Math.random()*.9)+'s'); h.style.setProperty('--delay',(Math.random()*.65)+'s'); h.style.setProperty('--drift',(Math.random()*50-25)+'px'); fragment.appendChild(h); }
+    rain.appendChild(fragment); slider.appendChild(rain);
+    const thisRain = rain; rainTimer=setTimeout(()=>{thisRain.remove(); if(rain===thisRain)rain=null;},3500);
+  }
+  $('hugBtn').addEventListener('click', () => { clearTimeout(hugTimer); $('hugBtn').textContent='啾咪! (Kiss) 💋'; hugTimer=setTimeout(()=>$('hugBtn').textContent='给我一个抱抱 (Hug) 🤗',2000); heartRain(); });
+  // Preload only the first upcoming photo, and load the remainder on demand.
+  displayLetter(0,false); updatePlay(); updateMusic(); prepareNext();
+  const firstFailed = () => status('第一张照片加载失败，点击下一张继续');
+  front.addEventListener('error', firstFailed);
+  if (front.complete && !front.naturalWidth) firstFailed();
+})();
+</script>
 </body>
 </html>
