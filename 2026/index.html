@@ -118,8 +118,6 @@ const MONTHS=[
   {id:'hotel',name:'周末北京酒店',sub:'不赶路的周末，也值得记下来。',note:'不一定要去多远的地方。只要和你在一起，连普普通通的周末，我都想再过一遍。',aliases:['周末北京酒店','北京酒店','周末酒店','酒店'],colors:['#8e6b59','#d9b9aa']},
   {id:'tiananmen',name:'天安门 · 故宫',sub:'红墙与晴雨，都是我们一起看过的北京。',aliases:['天安门'],colors:['#925349','#e4b581']},
   {id:'wall',name:'长城',sub:'一步一步，走过的路都有了意义。',aliases:['长城'],colors:['#6b7569','#d4c9a4']}]},
- {m:6,en:'JUNE',title:'把六月过成一场野餐',text:'北京昌平的野餐。和你一起，把一个普通的周末变成值得珍藏的一页。',events:[
-  {id:'changping',name:'北京昌平野餐',sub:'幸福也可以很简单：一起出门，一起度过一个好天气。',note:'想念我们一起度过的好天气。以后还想和你找一片草地，晒晒太阳，慢慢聊天，把小日子过得很甜。',aliases:['北京昌平野餐','昌平野餐','北京昌平','昌平','野餐'],colors:['#74896a','#e5cb9f']}]},
  {m:7,en:'JULY',title:'盛夏，来到临沂',text:'把夏天的热闹，留在临沂和新琅琊。',events:[
   {id:'linyi',name:'临沂 · 新琅琊',sub:'夏天的这一页，庆幸有你一起。',aliases:['临沂新琅琊','新琅琊','临沂'],colors:['#96685f','#d7ad96']}]},
  {m:8,en:'AUGUST',title:'又一起去了新的城市',text:'八月的徐州，给我们的地图添上另一个特别的名字。',events:[
@@ -254,7 +252,7 @@ document.addEventListener('keydown',e=>{if(!state.open)return;if(e.key==='Escape
 document.addEventListener('visibilitychange',()=>{if(!state.open||!state.playing)return;if(document.hidden){state.remaining=Math.max(100,state.deadline-Date.now());clearTimeout(state.timer);$('timeBar').classList.add('paused')}else setTimer(false)});
 $('startStory').addEventListener('click',()=>startStory());$('finalStory').addEventListener('click',()=>startStory('taian'));$('closeStory').addEventListener('click',closeStory);$('storyPrev').addEventListener('click',()=>advance(-1));$('storyNext').addEventListener('click',()=>advance(1));$('storyPlay').addEventListener('click',toggleStoryPlay);$('timeline').addEventListener('click',e=>{const card=e.target.closest('[data-event]');if(card)startStory(card.dataset.event)});
 function updateCountdown(){const date=Date.now(),target=Date.parse('2026-12-31T00:00:00+08:00'),end=Date.parse('2027-01-01T00:00:00+08:00');const remaining=Math.max(0,target-date);const stamp=(n)=>String(n).padStart(2,'0');if($('fd')){$('fd').textContent=stamp(Math.floor(remaining/86400000));$('fh').textContent=stamp(Math.floor(remaining/3600000)%24);$('fm').textContent=stamp(Math.floor(remaining/60000)%60);$('finaleHint').textContent=date<target?'距离 12 月 31 日（北京时间）':date<end?'今天就是我们的泰安之约！':'泰安之约 · 继续期待下一次见面';}$('days').textContent=String(Math.floor(remaining/86400000)).padStart(2,'0');$('hours').textContent=String(Math.floor(remaining/3600000)%24).padStart(2,'0');$('minutes').textContent=String(Math.floor(remaining/60000)%60).padStart(2,'0');$('countdownMessage').textContent=date<target?'距离 12 月 31 日（北京时间）':date<end?'今天是我们约定在泰安见面的日子。':'12 月 31 日的泰安之约，等照片来写下最后一页。'}
-renderTimeline();updateMusicLabel();updateCountdown();setInterval(updateCountdown,30000);
+renderTimeline();updateMusicLabel();updateCountdown();setInterval(updateCountdown,1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)updateCountdown()});
 })();
 </script>
 </body>
